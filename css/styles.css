@@ -1,0 +1,160 @@
+/* css/styles.css */
+:root {
+  --primary: #ffc107; /* Amarillo construcción */
+  --dark: #212529;
+  --overlay: rgba(0, 0, 0, 0.65); /* Oscuridad sobre las fotos */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* Espacio para el footer */
+}
+
+/* --- HERO CON OVERLAY (Solución de lectura) --- */
+.hero-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Efecto Parallax */
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+/* Esta es la magia: una capa negra sobre la foto */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--overlay);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; /* El texto va encima de la capa negra */
+  max-width: 800px;
+  padding: 20px;
+}
+
+/* --- FORMULARIO SÓLIDO --- */
+.form-container {
+  background-color: #ffffff; /* Fondo blanco sólido = Confianza */
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: var(--dark); /* Texto oscuro para contraste perfecto */
+}
+
+.form-title {
+  color: var(--dark);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  border-left: 5px solid var(--primary);
+  padding-left: 15px;
+}
+
+/* --- BOTÓN FLOTANTE WHATSAPP --- */
+.btn-whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366;
+  color: white;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-size: 18px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s;
+}
+
+.btn-whatsapp-float:hover {
+  transform: scale(1.05);
+  background-color: #20b857;
+  color: white;
+}
+
+/* --- Features (Iconos) --- */
+.feature-box {
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+.icon-circle {
+  background: var(--primary);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px auto;
+  font-size: 24px;
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: var(--primary); /* El amarillo */
+  margin-bottom: 1rem;
+}
+.cta-section {
+  background-color: var(--primary);
+  color: var(--dark);
+}
+
+.carousel-item img {
+  height: 500px;
+  object-fit: cover;
+  object-position: center;
+}
+/* En móviles, bajamos la altura del carrusel */
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 300px;
+  }
+}
+.service-icon {
+  background-color: var(--primary);
+  color: var(--dark);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Estilos para el Carrusel de Galería */
+.carousel-galeria .carousel-item {
+  height: 600px; /* Altura fija en PC */
+  background-color: #1a1a1a; /* Fondo gris oscuro elegante */
+}
+
+.carousel-galeria img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain; /* CLAVE: Ajusta la foto sin cortarla ni deformarla */
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+  .carousel-galeria .carousel-item {
+    height: 400px; /* Altura más chica para móvil */
+  }
+}
